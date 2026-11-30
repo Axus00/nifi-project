@@ -1,0 +1,9 @@
+apiVersion: 1
+
+providers:
+  - name: nifi
+    folder: NiFi
+    type: file
+    disableDeletion: false
+    options:
+      path: /var/lib/grafana/dashboards
