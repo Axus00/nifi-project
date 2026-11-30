@@ -1,0 +1,15 @@
+# Variables locales con credenciales reales
+.env
+
+# Exports originales de NiFi: contienen API keys y URIs con contraseña.
+# Las versiones limpias que sí se suben son nifi/flow/flow.json y nifi/flow/data.json
+nifi/flow/*.zip
+
+# Archivos con credenciales en texto plano (migradas a .env)
+mongo/mongo.yml
+voyage/sources/sources.yml
+grafana/provisioning/sources/
+
+.DS_Store
+__MACOSX/
+__pycache__/

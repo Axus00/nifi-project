@@ -1,0 +1,130 @@
+name: nifi-stud-ia
+
+# Flujo: GenerateFlowFile (PG "Data") -> Kafka -> ConsumeKafka (PG "vector-voyage-mongo")
+#        -> MongoDB, y cada paso envía su traza OTLP a Loki, visible en Grafana.
+
+x-flow-env: &flow-env
+  KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+  KAFKA_TOPIC: ${KAFKA_TOPIC:-streaming-buscador-dev}
+  KAFKA_GROUP_ID: ${KAFKA_GROUP_ID:-nifi-consumidor-prueba}
+
+services:
+  kafka:
+    image: apache/kafka:4.1.1
+    hostname: kafka
+    ports:
+      - "${KAFKA_EXTERNAL_PORT:-9094}:9094"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_LISTENERS: INTERNAL://:9092,EXTERNAL://:9094,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: INTERNAL://kafka:9092,EXTERNAL://localhost:${KAFKA_EXTERNAL_PORT:-9094}
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: INTERNAL:PLAINTEXT,EXTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: INTERNAL
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # Un solo broker: todos los tópicos internos con réplica 1.
+      # Las de transacciones son obligatorias porque PublishKafka usa Transactions Enabled = true.
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_SHARE_COORDINATOR_STATE_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_SHARE_COORDINATOR_STATE_TOPIC_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server kafka:9092 > /dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 15s
+
+  kafka-init:
+    image: apache/kafka:4.1.1
+    depends_on:
+      kafka:
+        condition: service_healthy
+    environment: *flow-env
+    volumes:
+      - ./kafka/create-topics.sh:/create-topics.sh:ro
+    entrypoint: ["bash", "/create-topics.sh"]
+    restart: "no"
+
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "${MONGO_PORT:-27017}:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  loki:
+    image: grafana/loki:3.5.8
+    command: ["-config.file=/etc/loki/loki-config.yml"]
+    ports:
+      - "${LOKI_PORT:-3100}:3100"
+    volumes:
+      - ./loki/loki-config.yml:/etc/loki/loki-config.yml:ro
+
+  grafana:
+    image: grafana/grafana:12.3.0
+    depends_on:
+      - loki
+    ports:
+      - "${GRAFANA_PORT:-3000}:3000"
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/trazabilidad-nifi.json
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_NEWS_NEWS_FEED_ENABLED: "false"
+    volumes:
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+
+  nifi:
+    image: apache/nifi:2.12.0
+    hostname: nifi
+    ports:
+      - "${NIFI_HTTPS_PORT:-8443}:8443"
+    environment:
+      SINGLE_USER_CREDENTIALS_USERNAME: ${NIFI_USERNAME:-admin}
+      SINGLE_USER_CREDENTIALS_PASSWORD: ${NIFI_PASSWORD:-adminadmin1234}
+      NIFI_SENSITIVE_PROPS_KEY: ${NIFI_SENSITIVE_PROPS_KEY:-cambia-esta-clave-local}
+      NIFI_WEB_PROXY_HOST: localhost:${NIFI_HTTPS_PORT:-8443},127.0.0.1:${NIFI_HTTPS_PORT:-8443}
+      NIFI_JVM_HEAP_INIT: 1g
+      NIFI_JVM_HEAP_MAX: 2g
+    depends_on:
+      kafka-init:
+        condition: service_completed_successfully
+      mongo:
+        condition: service_healthy
+      loki:
+        condition: service_started
+
+  nifi-init:
+    image: python:3.13-alpine
+    depends_on:
+      - nifi
+    environment:
+      <<: *flow-env
+      NIFI_URL: https://nifi:8443
+      NIFI_USERNAME: ${NIFI_USERNAME:-admin}
+      NIFI_PASSWORD: ${NIFI_PASSWORD:-adminadmin1234}
+      NIFI_AUTOSTART: ${NIFI_AUTOSTART:-true}
+      MONGO_URI: ${MONGO_URI:-}
+      MONGO_DB: ${MONGO_DB:-search_db}
+      MONGO_COLLECTION: ${MONGO_COLLECTION:-products}
+      VOYAGE_API_KEY: ${VOYAGE_API_KEY:-}
+      OTEL_LOGS_URL: ${OTEL_LOGS_URL:-}
+      GRAFANA_USER: ${GRAFANA_USER:-}
+      GRAFANA_API_KEY: ${GRAFANA_API_KEY:-}
+    volumes:
+      - ./nifi/flow:/flows:ro
+      - ./nifi/setup/import_flows.py:/import_flows.py:ro
+    command: ["python", "-u", "/import_flows.py"]
+    restart: "no"

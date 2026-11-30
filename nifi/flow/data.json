@@ -1,0 +1,968 @@
+{
+  "flowContents": {
+    "identifier": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b",
+    "instanceIdentifier": "4b773f98-01a1-1000-0b47-a18b26785342",
+    "name": "Data",
+    "comments": "",
+    "position": {
+      "x": 511.8760110286079,
+      "y": 114.03279773976004
+    },
+    "processGroups": [],
+    "remoteProcessGroups": [],
+    "processors": [
+      {
+        "identifier": "808ba000-b973-3277-a825-880a5153caeb",
+        "instanceIdentifier": "4b7f58b0-01a1-1000-cefa-0b0cd54da4ac",
+        "name": "PublishKafka",
+        "comments": "",
+        "position": {
+          "x": 688.0,
+          "y": 504.0
+        },
+        "type": "org.apache.nifi.kafka.processors.PublishKafka",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-kafka-nar",
+          "version": "2.12.0"
+        },
+        "properties": {
+          "compression.type": "none",
+          "acks": "all",
+          "Message Demarcator": null,
+          "Kafka Key Attribute Encoding": "utf-8",
+          "Record Reader": "4dac4575-a6d8-37e8-8b53-9d09edcc350d",
+          "Record Metadata Strategy": "FROM_PROPERTIES",
+          "Transactional ID Prefix": null,
+          "Header Encoding": "UTF-8",
+          "max.request.size": "1 MB",
+          "Topic Name": "#{buscadorExito-topic}",
+          "Kafka Key": null,
+          "partition": null,
+          "Kafka Connection Service": "2be3a2dd-178b-3a6a-bc15-b5360cfbaa03",
+          "Publish Strategy": "USE_VALUE",
+          "Record Key Writer": null,
+          "Failure Strategy": "Route to Failure",
+          "partitioner.class": "org.apache.kafka.clients.producer.internals.DefaultPartitioner",
+          "Record Writer": null,
+          "Transactions Enabled": "true",
+          "Message Key Field": null,
+          "FlowFile Attribute Header Pattern": null
+        },
+        "propertyDescriptors": {
+          "compression.type": {
+            "name": "compression.type",
+            "displayName": "Compression Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "acks": {
+            "name": "acks",
+            "displayName": "Delivery Guarantee",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Message Demarcator": {
+            "name": "Message Demarcator",
+            "displayName": "Message Demarcator",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Kafka Key Attribute Encoding": {
+            "name": "Kafka Key Attribute Encoding",
+            "displayName": "Kafka Key Attribute Encoding",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Reader": {
+            "name": "Record Reader",
+            "displayName": "Record Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Metadata Strategy": {
+            "name": "Record Metadata Strategy",
+            "displayName": "Record Metadata Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Transactional ID Prefix": {
+            "name": "Transactional ID Prefix",
+            "displayName": "Transactional ID Prefix",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Header Encoding": {
+            "name": "Header Encoding",
+            "displayName": "Header Encoding",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "max.request.size": {
+            "name": "max.request.size",
+            "displayName": "Max Request Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Topic Name": {
+            "name": "Topic Name",
+            "displayName": "Topic Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Kafka Key": {
+            "name": "Kafka Key",
+            "displayName": "Kafka Key",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "partition": {
+            "name": "partition",
+            "displayName": "Partition",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Kafka Connection Service": {
+            "name": "Kafka Connection Service",
+            "displayName": "Kafka Connection Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Publish Strategy": {
+            "name": "Publish Strategy",
+            "displayName": "Publish Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Key Writer": {
+            "name": "Record Key Writer",
+            "displayName": "Record Key Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Failure Strategy": {
+            "name": "Failure Strategy",
+            "displayName": "Failure Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "partitioner.class": {
+            "name": "partitioner.class",
+            "displayName": "Partitioner Class",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Record Writer": {
+            "name": "Record Writer",
+            "displayName": "Record Writer",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Transactions Enabled": {
+            "name": "Transactions Enabled",
+            "displayName": "Transactions Enabled",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Message Key Field": {
+            "name": "Message Key Field",
+            "displayName": "Message Key Field",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "FlowFile Attribute Header Pattern": {
+            "name": "FlowFile Attribute Header Pattern",
+            "displayName": "FlowFile Attribute Header Pattern",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b"
+      },
+      {
+        "identifier": "6ebe11af-4337-3118-86d1-8e69a7d8781f",
+        "instanceIdentifier": "4b7894a0-01a1-1000-dc13-698a00017707",
+        "name": "GenerateFlowFile",
+        "comments": "",
+        "position": {
+          "x": 688.0,
+          "y": 304.0
+        },
+        "type": "org.apache.nifi.processors.standard.GenerateFlowFile",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "properties": {
+          "File Size": "0B",
+          "Batch Size": "1",
+          "Unique FlowFiles": "false",
+          "Mime Type": null,
+          "Custom Text": "{\n  \"header\": {\n    \"transactionId\": \"${UUID()}\",\n    \"serviceName\": \"integracion-practice-csharp\",\n    \"transactionDate\": \"10/17/2026 08:28:25 AM\",\n    \"flexfield\": {\n      \"OriginFileName\": \"input-file\"\n    }\n  },\n  \"data\": {\n    \"integrationName\": \"integracion-practice-csharp\",\n    \"contentType\": \"application/json\",\n    \"content\": \"[{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd646\\\"},\\\"name\\\":\\\"iPhone 15 128GB Negro Pro\\\",\\\"brand\\\":\\\"Apple\\\",\\\"category\\\":\\\"Celulares\\\",\\\"description\\\":\\\"Smartphone con pantalla Super Retina HDR de 6,2 pulgadas, chip A18 Bionic y cámara de 48 MP.\\\",\\\"price\\\":3899000,\\\"stock\\\":25,\\\"tags\\\":[\\\"iphone\\\",\\\"celular\\\",\\\"smartphone\\\",\\\"ios\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"iPhone 15 128GB Negro Marca: Apple Categoría: Celulares Smartphone con pantalla Super Retina XDR de 6,1 pulgadas, chip A16 Bionic y cámara de 48 MP Etiquetas: iphone, celular, smartphone, ios\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd64d\\\"},\\\"name\\\":\\\"Consola Xbox Series X 1TB\\\",\\\"brand\\\":\\\"Microsoft\\\",\\\"category\\\":\\\"Videojuegos\\\",\\\"description\\\":\\\"Consola de 12 teraflops con resolución 4K a 120 FPS.\\\",\\\"price\\\":2699000,\\\"stock\\\":9,\\\"tags\\\":[\\\"xbox\\\",\\\"consola\\\",\\\"gamer\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Consola Xbox Series X 1TB Marca: Microsoft Categoría: Videojuegos Consola de 12 teraflops con resolución 4K a 120 FPS Etiquetas: xbox, consola, gamer\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd64f\\\"},\\\"name\\\":\\\"Televisor LG 32 pulgadas HD Smart TV\\\",\\\"brand\\\":\\\"LG\\\",\\\"category\\\":\\\"Televisores\\\",\\\"description\\\":\\\"Televisor HD de 32 pulgadas con webOS y control por voz.\\\",\\\"price\\\":899000,\\\"stock\\\":35,\\\"tags\\\":[\\\"televisor\\\",\\\"tv\\\",\\\"32 pulgadas\\\",\\\"smart tv\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Televisor LG 32 pulgadas HD Smart TV Marca: LG Categoría: Televisores Televisor HD de 32 pulgadas con webOS y control por voz Etiquetas: televisor, tv, 32 pulgadas, smart tv\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd651\\\"},\\\"name\\\":\\\"Computador Gamer ASUS TUF RTX 4060\\\",\\\"brand\\\":\\\"ASUS\\\",\\\"category\\\":\\\"Computadores\\\",\\\"description\\\":\\\"Portátil gamer con Intel Core i7, tarjeta gráfica RTX 4060 y pantalla de 144 Hz.\\\",\\\"price\\\":5499000,\\\"stock\\\":6,\\\"tags\\\":[\\\"computador gamer\\\",\\\"laptop\\\",\\\"tarjeta grafica\\\",\\\"rtx\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Computador Gamer ASUS TUF RTX 4060 Marca: ASUS Categoría: Computadores Portátil gamer con Intel Core i7, tarjeta gráfica RTX 4060 y pantalla de 144 Hz Etiquetas: computador gamer, laptop, tarjeta grafica, rtx\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd654\\\"},\\\"name\\\":\\\"Freidora de Aire Oster 5 Litros\\\",\\\"brand\\\":\\\"Oster\\\",\\\"category\\\":\\\"Electrodomésticos\\\",\\\"description\\\":\\\"Freidora sin aceite con 8 funciones predeterminadas y canasta antiadherente.\\\",\\\"price\\\":389000,\\\"stock\\\":45,\\\"tags\\\":[\\\"freidora de aire\\\",\\\"cocina\\\",\\\"air fryer\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Freidora de Aire Oster 5 Litros Marca: Oster Categoría: Electrodomésticos Freidora sin aceite con 8 funciones predeterminadas y canasta antiadherente Etiquetas: freidora de aire, cocina, air fryer\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd65d\\\"},\\\"name\\\":\\\"Arroz Diana 5 kg\\\",\\\"brand\\\":\\\"Diana\\\",\\\"category\\\":\\\"Mercado\\\",\\\"description\\\":\\\"Arroz blanco de grano largo, empaque de 5 kilogramos.\\\",\\\"price\\\":24900,\\\"stock\\\":180,\\\"tags\\\":[\\\"arroz\\\",\\\"diana\\\",\\\"mercado\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Arroz Diana 5 kg Marca: Diana Categoría: Mercado Arroz blanco de grano largo, empaque de 5 kilogramos Etiquetas: arroz, diana, mercado\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd65e\\\"},\\\"name\\\":\\\"Café Oma Tradicional Molido 500 g\\\",\\\"brand\\\":\\\"Oma\\\",\\\"category\\\":\\\"Mercado\\\",\\\"description\\\":\\\"Café colombiano molido de tueste medio.\\\",\\\"price\\\":21900,\\\"stock\\\":90,\\\"tags\\\":[\\\"cafe\\\",\\\"oma\\\",\\\"mercado\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Café Oma Tradicional Molido 500 g Marca: Oma Categoría: Mercado Café colombiano molido de tueste medio Etiquetas: cafe, oma, mercado\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd661\\\"},\\\"name\\\":\\\"Bicicleta Estática Athletic 300B\\\",\\\"brand\\\":\\\"Athletic\\\",\\\"category\\\":\\\"Deportes\\\",\\\"description\\\":\\\"Bicicleta estática con 8 niveles de resistencia magnética y monitor LCD.\\\",\\\"price\\\":899000,\\\"stock\\\":7,\\\"tags\\\":[\\\"bicicleta estatica\\\",\\\"ejercicio\\\",\\\"fitness\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Bicicleta Estática Athletic 300B Marca: Athletic Categoría: Deportes Bicicleta estática con 8 niveles de resistencia magnética y monitor LCD Etiquetas: bicicleta estatica, ejercicio, fitness\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd647\\\"},\\\"name\\\":\\\"iPhone 16 256GB Azul\\\",\\\"brand\\\":\\\"Apple\\\",\\\"category\\\":\\\"Celulares\\\",\\\"description\\\":\\\"Smartphone con chip A18, botón de Acción y cámara de 48 MP con zoom óptico 2x.\\\",\\\"price\\\":4999000,\\\"stock\\\":18,\\\"tags\\\":[\\\"iphone\\\",\\\"celular\\\",\\\"smartphone\\\",\\\"ios\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"iPhone 16 256GB Azul Marca: Apple Categoría: Celulares Smartphone con chip A18, botón de Acción y cámara de 48 MP con zoom óptico 2x Etiquetas: iphone, celular, smartphone, ios\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd648\\\"},\\\"name\\\":\\\"iPhone 13 128GB Reacondicionado\\\",\\\"brand\\\":\\\"Apple\\\",\\\"category\\\":\\\"Celulares\\\",\\\"description\\\":\\\"Equipo reacondicionado certificado, batería al 90 % y garantía de 6 meses.\\\",\\\"price\\\":1799000,\\\"stock\\\":10,\\\"tags\\\":[\\\"iphone\\\",\\\"reacondicionado\\\",\\\"celular\\\",\\\"garantia\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"iPhone 13 128GB Reacondicionado Marca: Apple Categoría: Celulares Equipo reacondicionado certificado, batería al 90 % y garantía de 6 meses Etiquetas: iphone, reacondicionado, celular, garantia\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd64a\\\"},\\\"name\\\":\\\"Celular Xiaomi Redmi Note 14 256GB\\\",\\\"brand\\\":\\\"Xiaomi\\\",\\\"category\\\":\\\"Celulares\\\",\\\"description\\\":\\\"Pantalla AMOLED de 120 Hz, batería de 5500 mAh y carga rápida de 45 W.\\\",\\\"price\\\":1099000,\\\"stock\\\":40,\\\"tags\\\":[\\\"xiaomi\\\",\\\"redmi\\\",\\\"celular\\\",\\\"android\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Celular Xiaomi Redmi Note 14 256GB Marca: Xiaomi Categoría: Celulares Pantalla AMOLED de 120 Hz, batería de 5500 mAh y carga rápida de 45 W Etiquetas: xiaomi, redmi, celular, android\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd64c\\\"},\\\"name\\\":\\\"Consola PlayStation 5 Slim 1TB\\\",\\\"brand\\\":\\\"Sony\\\",\\\"category\\\":\\\"Videojuegos\\\",\\\"description\\\":\\\"Consola PS5 Slim con lector de discos y control DualSense.\\\",\\\"price\\\":2799000,\\\"stock\\\":15,\\\"tags\\\":[\\\"ps5\\\",\\\"playstation\\\",\\\"consola\\\",\\\"gamer\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Consola PlayStation 5 Slim 1TB Marca: Sony Categoría: Videojuegos Consola PS5 Slim con lector de discos y control DualSense Etiquetas: ps5, playstation, consola, gamer\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd653\\\"},\\\"name\\\":\\\"Audífonos Bluetooth Sony WH-1000XM5\\\",\\\"brand\\\":\\\"Sony\\\",\\\"category\\\":\\\"Audio\\\",\\\"description\\\":\\\"Audífonos inalámbricos con cancelación de ruido y 30 horas de batería.\\\",\\\"price\\\":1599000,\\\"stock\\\":22,\\\"tags\\\":[\\\"audifonos\\\",\\\"bluetooth\\\",\\\"inalambricos\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Audífonos Bluetooth Sony WH-1000XM5 Marca: Sony Categoría: Audio Audífonos inalámbricos con cancelación de ruido y 30 horas de batería Etiquetas: audifonos, bluetooth, inalambricos\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd656\\\"},\\\"name\\\":\\\"Lavadora LG Carga Superior 19 kg\\\",\\\"brand\\\":\\\"LG\\\",\\\"category\\\":\\\"Electrodomésticos\\\",\\\"description\\\":\\\"Lavadora con motor Smart Inverter y 8 programas de lavado.\\\",\\\"price\\\":1899000,\\\"stock\\\":11,\\\"tags\\\":[\\\"lavadora\\\",\\\"lavado\\\",\\\"hogar\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Lavadora LG Carga Superior 19 kg Marca: LG Categoría: Electrodomésticos Lavadora con motor Smart Inverter y 8 programas de lavado Etiquetas: lavadora, lavado, hogar\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd659\\\"},\\\"name\\\":\\\"Jean Levi's 721 Skinny Mujer\\\",\\\"brand\\\":\\\"Levi's\\\",\\\"category\\\":\\\"Moda\\\",\\\"description\\\":\\\"Jean de tiro alto para mujer, corte skinny y tela elástica.\\\",\\\"price\\\":249000,\\\"stock\\\":40,\\\"tags\\\":[\\\"jean\\\",\\\"mujer\\\",\\\"ropa\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Jean Levi's 721 Skinny Mujer Marca: Levi's Categoría: Moda Jean de tiro alto para mujer, corte skinny y tela elástica Etiquetas: jean, mujer, ropa\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd65b\\\"},\\\"name\\\":\\\"Papel Higiénico Familia Megarrollo x12\\\",\\\"brand\\\":\\\"Familia\\\",\\\"category\\\":\\\"Aseo\\\",\\\"description\\\":\\\"Papel higiénico triple hoja, paquete de 12 rollos.\\\",\\\"price\\\":32900,\\\"stock\\\":200,\\\"tags\\\":[\\\"papel higienico\\\",\\\"aseo\\\",\\\"hogar\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Papel Higiénico Familia Megarrollo x12 Marca: Familia Categoría: Aseo Papel higiénico triple hoja, paquete de 12 rollos Etiquetas: papel higienico, aseo, hogar\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd655\\\"},\\\"name\\\":\\\"Licuadora Ninja Professional 1000W\\\",\\\"brand\\\":\\\"Ninja\\\",\\\"category\\\":\\\"Electrodomésticos\\\",\\\"description\\\":\\\"Licuadora de 72 onzas con cuchillas Total Crushing para hielo.\\\",\\\"price\\\":459000,\\\"stock\\\":28,\\\"tags\\\":[\\\"licuadora\\\",\\\"ninja\\\",\\\"cocina\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Licuadora Ninja Professional 1000W Marca: Ninja Categoría: Electrodomésticos Licuadora de 72 onzas con cuchillas Total Crushing para hielo Etiquetas: licuadora, ninja, cocina\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd65a\\\"},\\\"name\\\":\\\"Detergente Líquido Ariel 3 litros\\\",\\\"brand\\\":\\\"Ariel\\\",\\\"category\\\":\\\"Aseo\\\",\\\"description\\\":\\\"Detergente líquido para ropa blanca y de color.\\\",\\\"price\\\":52900,\\\"stock\\\":120,\\\"tags\\\":[\\\"ariel\\\",\\\"detergente liquido\\\",\\\"aseo\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Detergente Líquido Ariel 3 litros Marca: Ariel Categoría: Aseo Detergente líquido para ropa blanca y de color Etiquetas: ariel, detergente liquido, aseo\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd65f\\\"},\\\"name\\\":\\\"Aceite de Oliva Extra Virgen Carbonell 500 ml\\\",\\\"brand\\\":\\\"Carbonell\\\",\\\"category\\\":\\\"Mercado\\\",\\\"description\\\":\\\"Aceite de oliva extra virgen importado de España.\\\",\\\"price\\\":38900,\\\"stock\\\":70,\\\"tags\\\":[\\\"aceite de oliva\\\",\\\"mercado\\\",\\\"cocina\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Aceite de Oliva Extra Virgen Carbonell 500 ml Marca: Carbonell Categoría: Mercado Aceite de oliva extra virgen importado de España Etiquetas: aceite de oliva, mercado, cocina\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd649\\\"},\\\"name\\\":\\\"Samsung Galaxy S26 Ultra 512GB\\\",\\\"brand\\\":\\\"Samsung\\\",\\\"category\\\":\\\"Celulares\\\",\\\"description\\\":\\\"Celular gama alta con S Pen, pantalla Dynamic AMOLED de 6,9 pulgadas y cámara de 200 MP.\\\",\\\"price\\\":5799000,\\\"stock\\\":12,\\\"tags\\\":[\\\"samsung\\\",\\\"galaxy\\\",\\\"celular\\\",\\\"android\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Samsung Galaxy S26 Ultra 512GB Marca: Samsung Categoría: Celulares Celular gama alta con S Pen, pantalla Dynamic AMOLED de 6,9 pulgadas y cámara de 200 MP Etiquetas: samsung, galaxy, celular, android\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd64b\\\"},\\\"name\\\":\\\"Motorola Moto G85 5G\\\",\\\"brand\\\":\\\"Motorola\\\",\\\"category\\\":\\\"Celulares\\\",\\\"description\\\":\\\"Celular 5G con pantalla pOLED curva y 256 GB de almacenamiento.\\\",\\\"price\\\":1149000,\\\"stock\\\":30,\\\"tags\\\":[\\\"moto g\\\",\\\"motorola\\\",\\\"celular\\\",\\\"android\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Motorola Moto G85 5G Marca: Motorola Categoría: Celulares Celular 5G con pantalla pOLED curva y 256 GB de almacenamiento Etiquetas: moto g, motorola, celular, android\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd64e\\\"},\\\"name\\\":\\\"Televisor Samsung 55 pulgadas Crystal UHD 4K\\\",\\\"brand\\\":\\\"Samsung\\\",\\\"category\\\":\\\"Televisores\\\",\\\"description\\\":\\\"Smart TV 4K con procesador Crystal y sistema operativo Tizen.\\\",\\\"price\\\":2199000,\\\"stock\\\":20,\\\"tags\\\":[\\\"televisor\\\",\\\"tv\\\",\\\"smart tv\\\",\\\"4k\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Televisor Samsung 55 pulgadas Crystal UHD 4K Marca: Samsung Categoría: Televisores Smart TV 4K con procesador Crystal y sistema operativo Tizen Etiquetas: televisor, tv, smart tv, 4k\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd650\\\"},\\\"name\\\":\\\"Portátil Lenovo IdeaPad Slim 3 Ryzen 7\\\",\\\"brand\\\":\\\"Lenovo\\\",\\\"category\\\":\\\"Computadores\\\",\\\"description\\\":\\\"Laptop de 15,6 pulgadas, 16 GB de RAM y SSD de 512 GB.\\\",\\\"price\\\":2899000,\\\"stock\\\":14,\\\"tags\\\":[\\\"portatil\\\",\\\"laptop\\\",\\\"computador\\\",\\\"lenovo\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Portátil Lenovo IdeaPad Slim 3 Ryzen 7 Marca: Lenovo Categoría: Computadores Laptop de 15,6 pulgadas, 16 GB de RAM y SSD de 512 GB Etiquetas: portatil, laptop, computador, lenovo\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd652\\\"},\\\"name\\\":\\\"SSD M.2 NVMe Kingston 1TB\\\",\\\"brand\\\":\\\"Kingston\\\",\\\"category\\\":\\\"Componentes\\\",\\\"description\\\":\\\"Unidad de estado sólido PCIe 4.0 con velocidad de lectura de hasta 6000 MB/s.\\\",\\\"price\\\":329000,\\\"stock\\\":50,\\\"tags\\\":[\\\"ssd\\\",\\\"m.2\\\",\\\"nvme\\\",\\\"almacenamiento\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"SSD M.2 NVMe Kingston 1TB Marca: Kingston Categoría: Componentes Unidad de estado sólido PCIe 4.0 con velocidad de lectura de hasta 6000 MB/s Etiquetas: ssd, m.2, nvme, almacenamiento\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd657\\\"},\\\"name\\\":\\\"Nevera Samsung No Frost 380 litros\\\",\\\"brand\\\":\\\"Samsung\\\",\\\"category\\\":\\\"Electrodomésticos\\\",\\\"description\\\":\\\"Nevecón con congelador superior, tecnología Twin Cooling Plus.\\\",\\\"price\\\":2599000,\\\"stock\\\":8,\\\"tags\\\":[\\\"nevera\\\",\\\"refrigerador\\\",\\\"hogar\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Nevera Samsung No Frost 380 litros Marca: Samsung Categoría: Electrodomésticos Nevecón con congelador superior, tecnología Twin Cooling Plus Etiquetas: nevera, refrigerador, hogar\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd658\\\"},\\\"name\\\":\\\"Tenis Nike Air Max 90 Hombre\\\",\\\"brand\\\":\\\"Nike\\\",\\\"category\\\":\\\"Moda\\\",\\\"description\\\":\\\"Tenis deportivos para hombre con cámara de aire visible.\\\",\\\"price\\\":649000,\\\"stock\\\":33,\\\"tags\\\":[\\\"tenis\\\",\\\"nike\\\",\\\"hombre\\\",\\\"calzado\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Tenis Nike Air Max 90 Hombre Marca: Nike Categoría: Moda Tenis deportivos para hombre con cámara de aire visible Etiquetas: tenis, nike, hombre, calzado\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd65c\\\"},\\\"name\\\":\\\"Leche Alquería Deslactosada 1 litro x6\\\",\\\"brand\\\":\\\"Alquería\\\",\\\"category\\\":\\\"Mercado\\\",\\\"description\\\":\\\"Leche semidescremada deslactosada en bolsa, paquete de 6 unidades.\\\",\\\"price\\\":27900,\\\"stock\\\":150,\\\"tags\\\":[\\\"leche\\\",\\\"deslactosada\\\",\\\"alqueria\\\",\\\"mercado\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Leche Alquería Deslactosada 1 litro x6 Marca: Alquería Categoría: Mercado Leche semidescremada deslactosada en bolsa, paquete de 6 unidades Etiquetas: leche, deslactosada, alqueria, mercado\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af3738224d2a918bccfd660\\\"},\\\"name\\\":\\\"Pista Hot Wheels City Lavadero\\\",\\\"brand\\\":\\\"Hot Wheels\\\",\\\"category\\\":\\\"Juguetes\\\",\\\"description\\\":\\\"Set de pista con lavadero de carros y un vehículo incluido.\\\",\\\"price\\\":159000,\\\"stock\\\":26,\\\"tags\\\":[\\\"hot wheels\\\",\\\"juguetes\\\",\\\"niños\\\",\\\"regalo\\\"],\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:52:22.534Z\\\"},\\\"embeddingText\\\":\\\"Pista Hot Wheels City Lavadero Marca: Hot Wheels Categoría: Juguetes Set de pista con lavadero de carros y un vehículo incluido Etiquetas: hot wheels, juguetes, niños, regalo\\\"},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af4ce2a64fce98e4b3dda62\\\"},\\\"plu\\\":\\\"3900001\\\",\\\"brand\\\":\\\"Apple\\\",\\\"category\\\":\\\"Celulares\\\",\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"description\\\":\\\"Smartphone con pantalla Super Retina XDR de 6,2 pulgadas, chip A19 Bionic pro y cámara de 48 MP.\\\",\\\"embeddingText\\\":\\\"iPhone 15 128GB Negro Pro Max Plus Marca: Apple Categoría: Celulares Smartphone con pantalla Super Retina XDR de 6,2 pulgadas, chip A19 Bionic pro y cámara de 48 MP Etiquetas: iphone, celular, smartphone, ios\\\",\\\"name\\\":\\\"iPhone 15 128GB Negro Pro Max Plus\\\",\\\"price\\\":3890000,\\\"stock\\\":25,\\\"tags\\\":[\\\"iphone\\\",\\\"celular\\\",\\\"smartphone\\\",\\\"ios\\\"],\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-13T19:45:58.133Z\\\"}},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af4ce2a64fce98e4b3dda63\\\"},\\\"plu\\\":\\\"3900002\\\",\\\"brand\\\":\\\"Apple\\\",\\\"category\\\":\\\"Celulares\\\",\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"description\\\":\\\"Smartphone con chip A18, botón de Acción y cámara de 48 MP con zoom óptico 2x.\\\",\\\"embeddingText\\\":\\\"iPhone 16 256GB Azul Marca: Apple Categoría: Celulares Smartphone con chip A18, botón de Acción y cámara de 48 MP con zoom óptico 2x Etiquetas: iphone, celular, smartphone, ios\\\",\\\"name\\\":\\\"iPhone 16 256GB Azul\\\",\\\"price\\\":4999000,\\\"stock\\\":18,\\\"tags\\\":[\\\"iphone\\\",\\\"celular\\\",\\\"smartphone\\\",\\\"ios\\\"],\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-13T19:45:58.506Z\\\"}},{\\\"_id\\\":{\\\"$oid\\\":\\\"6af4ce2a64fce98e4b3dda64\\\"},\\\"plu\\\":\\\"3900003\\\",\\\"brand\\\":\\\"Apple\\\",\\\"category\\\":\\\"Celulares\\\",\\\"createdAt\\\":{\\\"$date\\\":\\\"2026-11-10T19:41:54.441Z\\\"},\\\"description\\\":\\\"Equipo reacondicionado certificado, batería al 90 % y garantía de 6 meses.\\\",\\\"embeddingText\\\":\\\"iPhone 13 128GB Reacondicionado Marca: Apple Categoría: Celulares Equipo reacondicionado certificado, batería al 90 % y garantía de 6 meses Etiquetas: iphone, reacondicionado, celular, garantia\\\",\\\"name\\\":\\\"iPhone 13 128GB Reacondicionado\\\",\\\"price\\\":1799000,\\\"stock\\\":10,\\\"tags\\\":[\\\"iphone\\\",\\\"reacondicionado\\\",\\\"celular\\\",\\\"garantia\\\"],\\\"updatedAt\\\":{\\\"$date\\\":\\\"2026-11-13T19:45:58.870Z\\\"}}]\",\n    \"transactionDate\": \"10/17/2026 08:28:25 AM\",\n    \"transactionId\": \"68f1d7ac-3faf-465c-bd79-0de3094d9b9c\",\n    \"fileName\": \"csharp-b1b56daf-e393-4cfa-b8de-31fa40a7d30b.json\",\n    \"encoding\": \"UTF-8\"\n  }\n}",
+          "Character Set": "UTF-8",
+          "Data Format": "Text"
+        },
+        "propertyDescriptors": {
+          "File Size": {
+            "name": "File Size",
+            "displayName": "File Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Batch Size": {
+            "name": "Batch Size",
+            "displayName": "Batch Size",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Unique FlowFiles": {
+            "name": "Unique FlowFiles",
+            "displayName": "Unique FlowFiles",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Mime Type": {
+            "name": "Mime Type",
+            "displayName": "Mime Type",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Custom Text": {
+            "name": "Custom Text",
+            "displayName": "Custom Text",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Character Set": {
+            "name": "Character Set",
+            "displayName": "Character Set",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Data Format": {
+            "name": "Data Format",
+            "displayName": "Data Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "1 min",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "PRIMARY",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 0,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b"
+      },
+      {
+        "identifier": "113fe8fb-d4bc-322b-a6e8-63fcf3427e25",
+        "instanceIdentifier": "4b8005c9-01a1-1000-9c26-639ae87f2577",
+        "name": "LogMessage",
+        "comments": "",
+        "position": {
+          "x": 688.0,
+          "y": 696.0
+        },
+        "type": "org.apache.nifi.processors.standard.LogMessage",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-standard-nar",
+          "version": "2.12.0"
+        },
+        "properties": {
+          "Log Message": null,
+          "Log Level": "info",
+          "Log Prefix": null
+        },
+        "propertyDescriptors": {
+          "Log Message": {
+            "name": "Log Message",
+            "displayName": "Log Message",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Log Level": {
+            "name": "Log Level",
+            "displayName": "Log Level",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Log Prefix": {
+            "name": "Log Prefix",
+            "displayName": "Log Prefix",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "style": {},
+        "schedulingPeriod": "0 sec",
+        "schedulingStrategy": "TIMER_DRIVEN",
+        "executionNode": "ALL",
+        "penaltyDuration": "30 sec",
+        "yieldDuration": "1 sec",
+        "bulletinLevel": "WARN",
+        "runDurationMillis": 25,
+        "concurrentlySchedulableTaskCount": 1,
+        "autoTerminatedRelationships": [
+          "success"
+        ],
+        "scheduledState": "ENABLED",
+        "retryCount": 10,
+        "retriedRelationships": [],
+        "backoffMechanism": "PENALIZE_FLOWFILE",
+        "maxBackoffPeriod": "10 mins",
+        "componentType": "PROCESSOR",
+        "groupIdentifier": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b"
+      }
+    ],
+    "inputPorts": [],
+    "outputPorts": [],
+    "connections": [
+      {
+        "identifier": "2153bb22-0df7-37c7-af92-047695732783",
+        "instanceIdentifier": "4b802c3e-01a1-1000-a7bd-1e60a944e31a",
+        "name": "",
+        "source": {
+          "id": "808ba000-b973-3277-a825-880a5153caeb",
+          "type": "PROCESSOR",
+          "groupId": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b",
+          "name": "PublishKafka",
+          "comments": "",
+          "instanceIdentifier": "4b7f58b0-01a1-1000-cefa-0b0cd54da4ac"
+        },
+        "destination": {
+          "id": "113fe8fb-d4bc-322b-a6e8-63fcf3427e25",
+          "type": "PROCESSOR",
+          "groupId": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b",
+          "name": "LogMessage",
+          "comments": "",
+          "instanceIdentifier": "4b8005c9-01a1-1000-9c26-639ae87f2577"
+        },
+        "labelIndex": 0,
+        "zIndex": 2,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [
+          "org.apache.nifi.prioritizer.FirstInFirstOutPrioritizer"
+        ],
+        "bends": [
+          {
+            "x": 560.0,
+            "y": 664.0
+          }
+        ],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b"
+      },
+      {
+        "identifier": "a1ddbcaa-7c62-3aac-aa0b-b1bff0e2fb76",
+        "instanceIdentifier": "4b804e54-01a1-1000-23b8-920102f8fd29",
+        "name": "",
+        "source": {
+          "id": "808ba000-b973-3277-a825-880a5153caeb",
+          "type": "PROCESSOR",
+          "groupId": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b",
+          "name": "PublishKafka",
+          "comments": "",
+          "instanceIdentifier": "4b7f58b0-01a1-1000-cefa-0b0cd54da4ac"
+        },
+        "destination": {
+          "id": "113fe8fb-d4bc-322b-a6e8-63fcf3427e25",
+          "type": "PROCESSOR",
+          "groupId": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b",
+          "name": "LogMessage",
+          "comments": "",
+          "instanceIdentifier": "4b8005c9-01a1-1000-9c26-639ae87f2577"
+        },
+        "labelIndex": 0,
+        "zIndex": 3,
+        "selectedRelationships": [
+          "failure"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [
+          "org.apache.nifi.prioritizer.FirstInFirstOutPrioritizer"
+        ],
+        "bends": [
+          {
+            "x": 1176.0,
+            "y": 664.0
+          }
+        ],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b"
+      },
+      {
+        "identifier": "03bd8b42-6ca8-3508-8dcf-156bc28c7b79",
+        "instanceIdentifier": "4b7fa969-01a1-1000-ef83-c3802766f5ae",
+        "name": "",
+        "source": {
+          "id": "6ebe11af-4337-3118-86d1-8e69a7d8781f",
+          "type": "PROCESSOR",
+          "groupId": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b",
+          "name": "GenerateFlowFile",
+          "comments": "",
+          "instanceIdentifier": "4b7894a0-01a1-1000-dc13-698a00017707"
+        },
+        "destination": {
+          "id": "808ba000-b973-3277-a825-880a5153caeb",
+          "type": "PROCESSOR",
+          "groupId": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b",
+          "name": "PublishKafka",
+          "comments": "",
+          "instanceIdentifier": "4b7f58b0-01a1-1000-cefa-0b0cd54da4ac"
+        },
+        "labelIndex": 0,
+        "zIndex": 1,
+        "selectedRelationships": [
+          "success"
+        ],
+        "backPressureObjectThreshold": 10000,
+        "backPressureDataSizeThreshold": "1 GB",
+        "flowFileExpiration": "0 sec",
+        "prioritizers": [
+          "org.apache.nifi.prioritizer.FirstInFirstOutPrioritizer"
+        ],
+        "bends": [
+          {
+            "x": 560.0,
+            "y": 464.0
+          }
+        ],
+        "loadBalanceStrategy": "DO_NOT_LOAD_BALANCE",
+        "partitioningAttribute": "",
+        "loadBalanceCompression": "DO_NOT_COMPRESS",
+        "componentType": "CONNECTION",
+        "groupIdentifier": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b"
+      }
+    ],
+    "labels": [
+      {
+        "identifier": "22c72e3d-cff7-3943-bc66-fb2d56d1f851",
+        "instanceIdentifier": "4b77730b-01a1-1000-61ff-d90e3265051e",
+        "position": {
+          "x": 680.0,
+          "y": 176.0
+        },
+        "label": "Publicamos un mensaje al topico Kafka PracticeCsharp",
+        "zIndex": 1,
+        "width": 368.0,
+        "height": 72.0,
+        "style": {
+          "font-size": "14px"
+        },
+        "componentType": "LABEL",
+        "groupIdentifier": "33cf2feb-bdf1-32fa-adc9-d9b9a6ff675b"
+      }
+    ],
+    "funnels": [],
+    "controllerServices": [
+      {
+        "identifier": "2be3a2dd-178b-3a6a-bc15-b5360cfbaa03",
+        "instanceIdentifier": "4b89741d-01a1-1000-f785-6dc591467152",
+        "name": "T-Kafka3ConnectionService",
+        "comments": "",
+        "type": "org.apache.nifi.kafka.service.Kafka3ConnectionService",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-kafka-3-service-nar",
+          "version": "2.12.0"
+        },
+        "properties": {
+          "ack.wait.time": "5 sec",
+          "sasl.username": null,
+          "max.poll.records": "10000",
+          "bootstrap.servers": "#{kafka-bootstrap-servers}",
+          "sasl.kerberos.service.name": null,
+          "security.protocol": "PLAINTEXT",
+          "SSL Context Service": null,
+          "sasl.mechanism": "GSSAPI",
+          "isolation.level": "read_committed",
+          "oauth2-access-token-provider-service": null,
+          "max.block.ms": "5 sec",
+          "kerberos-user-service": null,
+          "default.api.timeout.ms": "60 sec"
+        },
+        "propertyDescriptors": {
+          "ack.wait.time": {
+            "name": "ack.wait.time",
+            "displayName": "Acknowledgment Wait Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "sasl.username": {
+            "name": "sasl.username",
+            "displayName": "SASL Username",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "max.poll.records": {
+            "name": "max.poll.records",
+            "displayName": "Max Poll Records",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "bootstrap.servers": {
+            "name": "bootstrap.servers",
+            "displayName": "Bootstrap Servers",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "sasl.kerberos.service.name": {
+            "name": "sasl.kerberos.service.name",
+            "displayName": "Kerberos Service Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "security.protocol": {
+            "name": "security.protocol",
+            "displayName": "Security Protocol",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "SSL Context Service": {
+            "name": "SSL Context Service",
+            "displayName": "SSL Context Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "sasl.mechanism": {
+            "name": "sasl.mechanism",
+            "displayName": "SASL Mechanism",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "isolation.level": {
+            "name": "isolation.level",
+            "displayName": "Transaction Isolation Level",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "oauth2-access-token-provider-service": {
+            "name": "oauth2-access-token-provider-service",
+            "displayName": "OAuth2 Access Token Provider Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "max.block.ms": {
+            "name": "max.block.ms",
+            "displayName": "Max Metadata Wait Time",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "kerberos-user-service": {
+            "name": "kerberos-user-service",
+            "displayName": "Kerberos User Service",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "sasl.password": {
+            "name": "sasl.password",
+            "displayName": "SASL Password",
+            "identifiesControllerService": false,
+            "sensitive": true,
+            "dynamic": false
+          },
+          "default.api.timeout.ms": {
+            "name": "default.api.timeout.ms",
+            "displayName": "Client Timeout",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "controllerServiceApis": [
+          {
+            "type": "org.apache.nifi.kafka.service.api.KafkaConnectionService",
+            "bundle": {
+              "group": "org.apache.nifi",
+              "artifact": "nifi-kafka-service-api-nar",
+              "version": "2.12.0"
+            }
+          }
+        ],
+        "scheduledState": "DISABLED",
+        "bulletinLevel": "WARN",
+        "componentType": "CONTROLLER_SERVICE",
+        "groupIdentifier": "4b773f98-01a1-1000-0b47-a18b26785342"
+      },
+      {
+        "identifier": "4dac4575-a6d8-37e8-8b53-9d09edcc350d",
+        "instanceIdentifier": "4b85b716-01a1-1000-615d-d8bb8bb6de32",
+        "name": "T-JsonTreeReader",
+        "comments": "",
+        "type": "org.apache.nifi.json.JsonTreeReader",
+        "bundle": {
+          "group": "org.apache.nifi",
+          "artifact": "nifi-record-serialization-services-nar",
+          "version": "2.12.0"
+        },
+        "properties": {
+          "Schema Branch": null,
+          "Schema Reference Reader": null,
+          "Schema Text": "${avro.schema}",
+          "Starting Field Name": null,
+          "Max String Length": "20 MB",
+          "Schema Inference Cache": null,
+          "Starting Field Strategy": "ROOT_NODE",
+          "Schema Registry": null,
+          "Schema Access Strategy": "infer-schema",
+          "Schema Name": "${schema.name}",
+          "Timestamp Format": null,
+          "Date Format": null,
+          "Schema Application Strategy": "SELECTED_PART",
+          "Schema Version": null,
+          "Time Format": null,
+          "Parsing Strategy": "STANDARD"
+        },
+        "propertyDescriptors": {
+          "Schema Branch": {
+            "name": "Schema Branch",
+            "displayName": "Schema Branch",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Schema Reference Reader": {
+            "name": "Schema Reference Reader",
+            "displayName": "Schema Reference Reader",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Schema Text": {
+            "name": "Schema Text",
+            "displayName": "Schema Text",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Starting Field Name": {
+            "name": "Starting Field Name",
+            "displayName": "Starting Field Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Max String Length": {
+            "name": "Max String Length",
+            "displayName": "Max String Length",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Schema Inference Cache": {
+            "name": "Schema Inference Cache",
+            "displayName": "Schema Inference Cache",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Starting Field Strategy": {
+            "name": "Starting Field Strategy",
+            "displayName": "Starting Field Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Schema Registry": {
+            "name": "Schema Registry",
+            "displayName": "Schema Registry",
+            "identifiesControllerService": true,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Schema Access Strategy": {
+            "name": "Schema Access Strategy",
+            "displayName": "Schema Access Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Schema Name": {
+            "name": "Schema Name",
+            "displayName": "Schema Name",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Timestamp Format": {
+            "name": "Timestamp Format",
+            "displayName": "Timestamp Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Date Format": {
+            "name": "Date Format",
+            "displayName": "Date Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Schema Application Strategy": {
+            "name": "Schema Application Strategy",
+            "displayName": "Schema Application Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Schema Version": {
+            "name": "Schema Version",
+            "displayName": "Schema Version",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Time Format": {
+            "name": "Time Format",
+            "displayName": "Time Format",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          },
+          "Parsing Strategy": {
+            "name": "Parsing Strategy",
+            "displayName": "Parsing Strategy",
+            "identifiesControllerService": false,
+            "sensitive": false,
+            "dynamic": false
+          }
+        },
+        "controllerServiceApis": [
+          {
+            "type": "org.apache.nifi.serialization.RecordReaderFactory",
+            "bundle": {
+              "group": "org.apache.nifi",
+              "artifact": "nifi-standard-services-api-nar",
+              "version": "2.12.0"
+            }
+          }
+        ],
+        "scheduledState": "DISABLED",
+        "bulletinLevel": "WARN",
+        "componentType": "CONTROLLER_SERVICE",
+        "groupIdentifier": "4b773f98-01a1-1000-0b47-a18b26785342"
+      }
+    ],
+    "parameterContextName": "VoyageMongo",
+    "defaultFlowFileExpiration": "0 sec",
+    "defaultBackPressureObjectThreshold": 10000,
+    "defaultBackPressureDataSizeThreshold": "1 GB",
+    "scheduledState": "ENABLED",
+    "executionEngine": "INHERITED",
+    "maxConcurrentTasks": 1,
+    "statelessFlowTimeout": "1 min",
+    "flowFileConcurrency": "UNBOUNDED",
+    "flowFileOutboundPolicy": "STREAM_WHEN_AVAILABLE",
+    "componentType": "PROCESS_GROUP"
+  },
+  "externalControllerServices": {},
+  "parameterContexts": {
+    "VoyageMongo": {
+      "name": "VoyageMongo",
+      "parameters": [
+        {
+          "name": "PracticeCsharp-integrationName",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": "integration-buscador-exito/"
+        },
+        {
+          "name": "buscadorExito-authorization",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": "Bearer <VOYAGE_API_KEY>"
+        },
+        {
+          "name": "buscadorExito-collectionName",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": "products"
+        },
+        {
+          "name": "buscadorExito-db",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": "search_db"
+        },
+        {
+          "name": "buscadorExito-groupId",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": "nifi-consumidor-prueba"
+        },
+        {
+          "name": "buscadorExito-segundoJolt",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": "[\n  { \"operation\": \"shift\", \"spec\": { \"@\": \"productos\" } },\n  { \"operation\": \"modify-overwrite-beta\", \"spec\": { \"productos\": \"=toList\" } },\n  { \"operation\": \"remove\", \"spec\": { \"productos\": { \"*\": { \"updatedAt\": \"\" } } } },\n  { \"operation\": \"default\", \"spec\": { \"embeddings\": ${cust_attr_embedding} } },\n  {\n    \"operation\": \"shift\",\n    \"spec\": {\n      \"productos\": { \"*\": { \"*\": \"[&1].&\" } },\n      \"embeddings\": { \"*\": \"[&].embedding\" }\n    }\n  },\n  {\n    \"operation\": \"shift\",\n    \"spec\": {\n      \"*\": {\n        \"plu\": [\"insertar[&1].updateOne.filter.plu\", \"actualizar[&1].updateOne.filter.plu\", \"actualizarEmbedding[&1].updateOne.filter.plu\"],\n        \"name\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.name\", \"actualizar[&1].updateOne.update.\\\\$set.name\", \"actualizar[&1].updateOne.filter.\\\\$or[0].name.\\\\$ne\"],\n        \"brand\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.brand\", \"actualizar[&1].updateOne.update.\\\\$set.brand\", \"actualizar[&1].updateOne.filter.\\\\$or[1].brand.\\\\$ne\"],\n        \"category\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.category\", \"actualizar[&1].updateOne.update.\\\\$set.category\", \"actualizar[&1].updateOne.filter.\\\\$or[2].category.\\\\$ne\"],\n        \"description\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.description\", \"actualizar[&1].updateOne.update.\\\\$set.description\", \"actualizar[&1].updateOne.filter.\\\\$or[3].description.\\\\$ne\"],\n        \"price\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.price\", \"actualizar[&1].updateOne.update.\\\\$set.price\", \"actualizar[&1].updateOne.filter.\\\\$or[4].price.\\\\$ne\"],\n        \"stock\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.stock\", \"actualizar[&1].updateOne.update.\\\\$set.stock\", \"actualizar[&1].updateOne.filter.\\\\$or[5].stock.\\\\$ne\"],\n        \"tags\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.tags\", \"actualizar[&1].updateOne.update.\\\\$set.tags\", \"actualizar[&1].updateOne.filter.\\\\$or[6].tags.\\\\$ne\"],\n        \"embeddingText\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.embeddingText\", \"actualizarEmbedding[&1].updateOne.update.\\\\$set.embeddingText\", \"actualizarEmbedding[&1].updateOne.filter.embeddingText.\\\\$ne\"],\n        \"embedding\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.embedding\", \"actualizarEmbedding[&1].updateOne.update.\\\\$set.embedding\"],\n        \"createdAt\": \"insertar[&1].updateOne.update.\\\\$setOnInsert.createdAt\",\n        \"*\": \"insertar[&1].updateOne.update.\\\\$setOnInsert.&\",\n        \"#date\": \"actualizar[&1].updateOne.filter.\\\\$or[7].updatedAt.\\\\$not.\\\\$type\"\n      }\n    }\n  },\n  {\n    \"operation\": \"modify-overwrite-beta\",\n    \"spec\": {\n      \"insertar\": { \"*\": { \"updateOne\": { \"filter\": { \"plu\": \"=toString\" }, \"upsert\": true } } },\n      \"actualizar\": {\n        \"*\": {\n          \"updateOne\": {\n            \"filter\": { \"plu\": \"=toString\", \"\\\\$or\": \"=recursivelySquashNulls\" },\n            \"update\": { \"\\\\$currentDate\": { \"updatedAt\": true } },\n            \"upsert\": false\n          }\n        }\n      },\n      \"actualizarEmbedding\": { \"*\": { \"updateOne\": { \"filter\": { \"plu\": \"=toString\" }, \"upsert\": false } } }\n    }\n  },\n  { \"operation\": \"shift\", \"spec\": { \"insertar\": { \"*\": \"[]\" }, \"actualizarEmbedding\": { \"*\": \"[]\" }, \"actualizar\": { \"*\": \"[]\" } } }\n]"
+        },
+        {
+          "name": "buscadorExito-tercerJolt",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": "[\n  {\n    \"operation\": \"shift\",\n    \"spec\": {\n      \"*\": {\n        \"embeddingText\": \"input[]\"\n      }\n    }\n  },\n  {\n    \"operation\": \"default\",\n    \"spec\": {\n      \"model\": \"voyage-4\",\n      \"input_type\": \"document\",\n      \"output_dimension\": 1024\n    }\n  }\n]"
+        },
+        {
+          "name": "buscadorExito-topic",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": "streaming-buscador-dev"
+        },
+        {
+          "name": "buscardorExito-jolt",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": "[\n  { \"operation\": \"remove\", \"spec\": { \"*\": { \"updatedAt\": \"\" } } },\n  {\n    \"operation\": \"modify-overwrite-beta\",\n    \"spec\": { \"*\": { \"tmpTags\": \"=join(', ',@(1,tags))\", \"tmpLen\": \"=size(@(1,description))\" } }\n  },\n  {\n    \"operation\": \"modify-overwrite-beta\",\n    \"spec\": { \"*\": { \"tmpLenM1\": \"=intSubtract(@(1,tmpLen),1)\" } }\n  },\n  {\n    \"operation\": \"modify-overwrite-beta\",\n    \"spec\": {\n      \"*\": {\n        \"tmpLast\": \"=substring(@(1,description),@(1,tmpLenM1),@(1,tmpLen))\",\n        \"tmpTrim\": \"=substring(@(1,description),0,@(1,tmpLenM1))\"\n      }\n    }\n  },\n  {\n    \"operation\": \"shift\",\n    \"spec\": {\n      \"*\": {\n        \"tmpLast\": {\n          \".\": { \"@(2,tmpTrim)\": \"[&3].tmpDesc\" },\n          \"*\": { \"@(2,description)\": \"[&3].tmpDesc\" }\n        },\n        \"*\": \"[&1].&\"\n      }\n    }\n  },\n  {\n    \"operation\": \"modify-overwrite-beta\",\n    \"spec\": {\n      \"*\": {\n        \"embeddingText\": \"=concat(@(1,name),' Marca: ',@(1,brand),' Categoría: ',@(1,category),' ',@(1,tmpDesc),' Etiquetas: ',@(1,tmpTags))\"\n      }\n    }\n  },\n  { \"operation\": \"remove\", \"spec\": { \"*\": { \"tmpTags\": \"\", \"tmpLen\": \"\", \"tmpLenM1\": \"\", \"tmpTrim\": \"\", \"tmpDesc\": \"\" } } },\n  {\n    \"operation\": \"shift\",\n    \"spec\": {\n      \"*\": {\n        \"_id\": [\"insertar[&1].updateOne.filter._id\", \"actualizar[&1].updateOne.filter._id\"],\n        \"plu\": [\"insertar[&1].updateOne.filter.plu\", \"actualizar[&1].updateOne.filter.plu\"],\n        \"name\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.name\", \"actualizar[&1].updateOne.update.\\\\$set.name\", \"actualizar[&1].updateOne.filter.\\\\$or[0].name.\\\\$ne\"],\n        \"brand\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.brand\", \"actualizar[&1].updateOne.update.\\\\$set.brand\", \"actualizar[&1].updateOne.filter.\\\\$or[1].brand.\\\\$ne\"],\n        \"category\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.category\", \"actualizar[&1].updateOne.update.\\\\$set.category\", \"actualizar[&1].updateOne.filter.\\\\$or[2].category.\\\\$ne\"],\n        \"description\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.description\", \"actualizar[&1].updateOne.update.\\\\$set.description\", \"actualizar[&1].updateOne.filter.\\\\$or[3].description.\\\\$ne\"],\n        \"price\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.price\", \"actualizar[&1].updateOne.update.\\\\$set.price\", \"actualizar[&1].updateOne.filter.\\\\$or[4].price.\\\\$ne\"],\n        \"stock\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.stock\", \"actualizar[&1].updateOne.update.\\\\$set.stock\", \"actualizar[&1].updateOne.filter.\\\\$or[5].stock.\\\\$ne\"],\n        \"tags\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.tags\", \"actualizar[&1].updateOne.update.\\\\$set.tags\"],\n        \"embeddingText\": [\"insertar[&1].updateOne.update.\\\\$setOnInsert.embeddingText\", \"actualizar[&1].updateOne.update.\\\\$set.embeddingText\", \"actualizar[&1].updateOne.filter.\\\\$or[7].embeddingText.\\\\$ne\"],\n        \"createdAt\": \"insertar[&1].updateOne.update.\\\\$setOnInsert.createdAt\",\n        \"*\": \"insertar[&1].updateOne.update.\\\\$setOnInsert.&\",\n        \"#date\": \"actualizar[&1].updateOne.filter.\\\\$or[6].updatedAt.\\\\$not.\\\\$type\"\n      }\n    }\n  },\n  {\n    \"operation\": \"modify-overwrite-beta\",\n    \"spec\": {\n      \"insertar\": { \"*\": { \"updateOne\": { \"filter\": { \"plu\": \"=toString\" }, \"upsert\": true } } },\n      \"actualizar\": {\n        \"*\": {\n          \"updateOne\": {\n            \"filter\": { \"plu\": \"=toString\", \"\\\\$or\": \"=recursivelySquashNulls\" },\n            \"update\": { \"\\\\$currentDate\": { \"updatedAt\": true } },\n            \"upsert\": false\n          }\n        }\n      }\n    }\n  },\n  { \"operation\": \"shift\", \"spec\": { \"insertar\": { \"*\": \"[]\" }, \"actualizar\": { \"*\": \"[]\" } } }\n]"
+        },
+        {
+          "name": "kafka-bootstrap-servers",
+          "description": "Brokers de Kafka (red interna de Docker)",
+          "sensitive": false,
+          "provided": false,
+          "value": "kafka:9092"
+        },
+        {
+          "name": "logging-script",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": "import groovy.json.JsonSlurper\nimport groovy.json.JsonOutput\nimport org.apache.nifi.processor.io.OutputStreamCallback\nimport org.apache.nifi.processor.io.StreamCallback\nimport java.nio.charset.StandardCharsets\n\ndef flowFile = session.get()\nif (flowFile != null) {\n    try {\n        // Obtener todos los atributos del FlowFile\n        def attributes = flowFile.getAttributes()\n\n        // Obtener los valores de los atributos 'traceId', 'spanId', 'servicename', 'fechaLog', 'trace_message', 'severityNumber' y 'severityText'\n        def traceId = flowFile.getAttribute('cust_attr_transactionId') ?: '00000000000000000000000000000000'\n        def servicename = 'vector-voyage-mongo'\n        def trace_message = flowFile.getAttribute('trace_message') ?: 'default-trace_message'\n        def severityNumberStr = flowFile.getAttribute('severityNumber') ?: '17'\n        def severityText = flowFile.getAttribute('severityText') ?: 'default-severityText'\n\n        // Eliminar los guiones del traceId\n        traceId = traceId.replaceAll('-', '')\n\n        // Actualizar spanId con los primeros 12 caracteres de traceId\n        def spanId = traceId.take(16)\n\n        // Eliminar el carÃ¡cter '/' del servicename\n        servicename = servicename.replaceAll('/', '')\n\n        // Obtener la fecha y hora actual en nanosegundos\n        def fechaLog = System.currentTimeMillis() * 1000000\n\n        // Convertir severityNumber a un nÃºmero (Integer o Double segÃºn lo necesites)\n        def severityNumber = 0\n        try {\n            severityNumber = Integer.parseInt(severityNumberStr)\n        } catch (NumberFormatException e) {\n            try {\n                severityNumber = Double.parseDouble(severityNumberStr)\n            } catch (NumberFormatException ex) {\n                // Si no es posible convertir, usar un valor por defecto o manejar el error\n                severityNumber = 0\n            }\n        }\n\n        // JSON de salida inicial\n        def outputJson = '''\n        {\n          \"resourceLogs\": [\n            {\n              \"resource\": {\n                \"attributes\": [\n                  {\n                    \"key\": \"service.name\",\n                    \"value\": {\n                      \"stringValue\": \"vector-voyage-mongo\"\n                    }\n                  }\n                ]\n              },\n              \"scopeLogs\": [\n                {\n                  \"logRecords\": [\n                    {                    \n                       \"body\": {\n                        \"stringValue\": \"Prueba NiFi timeUnixNano\"\n                      },\n                      \"attributes\": []\n                    }\n                  ]\n                }\n              ]\n            }\n          ]\n        }\n        '''\n\n        // Parsear JSON de salida inicial\n        def output = new JsonSlurper().parseText(outputJson)\n\n        // Actualizar los campos traceId, spanId, service.name y body en el JSON de salida\n        output.resourceLogs[0].scopeLogs[0].logRecords[0].traceId = traceId\n        output.resourceLogs[0].scopeLogs[0].logRecords[0].spanId = spanId\n        output.resourceLogs[0].scopeLogs[0].logRecords[0].timeUnixNano = fechaLog\n        output.resourceLogs[0].scopeLogs[0].logRecords[0].severityNumber = severityNumber\n        output.resourceLogs[0].scopeLogs[0].logRecords[0].severityText = severityText\n        output.resourceLogs[0].scopeLogs[0].logRecords[0].observedTimeUnixNano = fechaLog\n        output.resourceLogs[0].resource.attributes.find { it.key == 'service.name' }.value.stringValue = servicename\n        output.resourceLogs[0].scopeLogs[0].logRecords[0].body.stringValue = trace_message\n\n        // Convertir los atributos a una lista compatible con el JSON de salida, excluyendo solo los campos deseados\n        def attributesList = attributes.findAll { it.key != 'spanId' && it.key != 'fechaLog' && it.key != 'severityNumber' && it.key != 'severityText' }.collect { key, value ->\n            def attributeValue = [:]\n            if (value instanceof Boolean) {\n                attributeValue = [boolValue: value]\n            } else if (value instanceof Number) {\n                attributeValue = [doubleValue: value]\n            } else if (value instanceof String) {\n                attributeValue = [stringValue: value]\n            } else {\n                attributeValue = [stringValue: value.toString()]\n            }\n            [\n                key: key,\n                value: attributeValue\n            ]\n        }\n\n        // Obtener la lista de atributos en el JSON de salida\n        def logRecordAttributes = output.resourceLogs[0].scopeLogs[0].logRecords[0].attributes\n\n        // Agregar los atributos del JSON de entrada a la lista de atributos\n        logRecordAttributes.addAll(attributesList)\n\n        // Crear un nuevo FlowFile con el JSON actualizado\n        def updatedFlowFile = session.create(flowFile)\n\n        updatedFlowFile = session.write(updatedFlowFile, { outputStream ->\n            outputStream.write(JsonOutput.toJson(output).getBytes(\"UTF-8\"))\n        } as OutputStreamCallback)\n\n        // Transferir el FlowFile a la relaciÃ³n de Ã©xito\n        session.transfer(updatedFlowFile, REL_SUCCESS)\n\n        // Eliminar el FlowFile original\n        session.remove(flowFile)\n\n    } catch (Exception e) {\n        flowFile = session.write(flowFile, { inputStream, outputStream ->\n            outputStream.write(e.message.getBytes('UTF-8'))\n        } as StreamCallback)\n        session.transfer(flowFile, REL_FAILURE)\n    }\n}"
+        },
+        {
+          "name": "mongo-uri",
+          "description": "URI de MongoDB (local por defecto, Atlas via .env)",
+          "sensitive": false,
+          "provided": false,
+          "value": "mongodb://mongo:27017"
+        },
+        {
+          "name": "otel-password",
+          "description": "Token de Grafana Cloud (GRAFANA_API_KEY del .env)",
+          "sensitive": true,
+          "provided": false,
+          "value": null
+        },
+        {
+          "name": "otel-url-logs",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": "http://loki:3100/otlp/v1/logs"
+        },
+        {
+          "name": "otel-user",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": null
+        },
+        {
+          "name": "voyage-url",
+          "description": "",
+          "sensitive": false,
+          "provided": false,
+          "value": "https://api.voyageai.com/v1/embeddings"
+        }
+      ],
+      "inheritedParameterContexts": [],
+      "description": "Contexto to practice CSharp features",
+      "componentType": "PARAMETER_CONTEXT"
+    }
+  },
+  "flowEncodingVersion": "1.0",
+  "parameterProviders": {},
+  "latest": false
+}
